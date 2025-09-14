@@ -1,0 +1,5 @@
+import { useEffect, useState } from 'react'; import { motion, AnimatePresence } from 'framer-motion'; import { useLocation } from 'react-router-dom'
+export default function RouteTransition(){ const location=useLocation(); const [show,setShow]=useState(false); useEffect(()=>{ setShow(true); const t=setTimeout(()=>setShow(false),650); return ()=>clearTimeout(t)},[location.pathname])
+  return (<AnimatePresence>{show&&(<motion.div key={location.pathname} className='fixed inset-0 z-50 pointer-events-none' initial={{y:'100%'}} animate={{y:0}} exit={{y:'-100%'}} transition={{duration:.65,ease:[.85,0,.15,1]}} style={{background:'linear-gradient(135deg,#EB5E28 0%, #EB5E28 60%, rgba(235,94,40,0.85) 100%)'}}>
+    <div className='absolute inset-0 grid place-items-center'><div className='text-white/90 font-extrabold tracking-widest text-2xl'>SR</div></div>
+  </motion.div>)}</AnimatePresence>) }
